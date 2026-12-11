@@ -1,0 +1,20 @@
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Large datasets & saved models (do NOT push to GitHub)
+data/raw/
+data/processed/
+*.parquet
+*.csv
+!data/sample_menus.csv
+models/*.joblib
+models/*.pt
+models/*.bin
+
+# Secrets & OS files
+.env
+.DS_Store
