@@ -1,0 +1,8 @@
+{
+  "macro_precision": 0.9166,
+  "macro_recall": 0.9354,
+  "macro_f1": 0.9188,
+  "micro_f1": 0.9416,
+  "inference_ms_per_dish": 0.074,
+  "model_size_mb": 3.58
+}

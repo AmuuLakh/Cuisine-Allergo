@@ -1,7 +1,7 @@
 import re
 import ast
 import pandas as pd
-from data.download_data import EU_ALLERGENS
+from data.download_data import extract_binary_labels
 
 
 def clean_text(text):
@@ -29,28 +29,6 @@ def clean_text(text):
     # Collapse multiple spaces into one
     text = re.sub(r"\s+", " ", text).strip()
     return text
-
-
-def extract_binary_labels(df):
-    """Ensure all 14 EU allergens exist as clean 0/1 integer columns."""
-    lower_cols = {c.lower(): c for c in df.columns}
-    label_df = pd.DataFrame(0, index=df.index, columns=EU_ALLERGENS)
-
-    matched = [lower_cols[a] for a in EU_ALLERGENS if a in lower_cols]
-    if len(matched) >= 10:
-        for a in EU_ALLERGENS:
-            if a in lower_cols:
-                label_df[a] = df[lower_cols[a]].fillna(0).astype(int)
-        return label_df
-
-    # Otherwise parse from combined allergen column
-    label_col = [c for c in df.columns if "allergen" in c.lower()][0]
-    for idx, val in df[label_col].items():
-        val_str = str(val).lower()
-        for allergen in EU_ALLERGENS:
-            if allergen in val_str:
-                label_df.loc[idx, allergen] = 1
-    return label_df
 
 
 def prepare_split(input_path, output_path):

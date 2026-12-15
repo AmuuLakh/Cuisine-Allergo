@@ -1,3 +1,4 @@
+import json
 import os
 import time
 import joblib
@@ -51,7 +52,6 @@ def main():
     )
     X_train_tfidf = vectorizer.fit_transform(X_train)
     X_val_tfidf = vectorizer.transform(X_val)
-    X_test_tfidf = vectorizer.transform(X_test)
 
     print("Training One-vs-Rest Logistic Regression baseline...")
     clf = OneVsRestClassifier(
@@ -70,10 +70,11 @@ def main():
     thresholds = find_best_thresholds(y_val, val_probs)
 
     # Measure inference speed on test set
-    start_time = time.time()
+    start_time = time.perf_counter()
+    X_test_tfidf = vectorizer.transform(X_test)
     test_probs = clf.predict_proba(X_test_tfidf)
     test_preds = (test_probs >= thresholds).astype(int)
-    elapsed_ms = ((time.time() - start_time) / len(X_test)) * 1000
+    elapsed_ms = ((time.perf_counter() - start_time) / len(X_test)) * 1000
 
     # Overall metrics
     macro_p, macro_r, macro_f1, _ = precision_recall_fscore_support(
@@ -120,14 +121,35 @@ def main():
     model_size_mb = os.path.getsize(model_path) / (1024 * 1024)
     print(f"\nSaved baseline model to {model_path} ({model_size_mb:.2f} MB)")
 
-    # Print Top 8 trigger words per allergen (great for presentation slides!)
+    metrics = {
+        "macro_precision": round(float(macro_p), 4),
+        "macro_recall": round(float(macro_r), 4),
+        "macro_f1": round(float(macro_f1), 4),
+        "micro_f1": round(float(micro_f1), 4),
+        "inference_ms_per_dish": round(float(elapsed_ms), 3),
+        "model_size_mb": round(float(model_size_mb), 2),
+    }
+    with open("reports/baseline_metrics.json", "w", encoding="utf-8") as file:
+        json.dump(metrics, file, indent=2)
+
+    # Save the strongest 10 positive terms for each allergen.
     feature_names = np.array(vectorizer.get_feature_names_out())
-    print("\n=== Top Trigger Words Learned by Baseline ===")
+    trigger_rows = []
     for i, allergen in enumerate(EU_ALLERGENS):
         if i < len(clf.estimators_):
             coefs = clf.estimators_[i].coef_[0]
-            top_idx = np.argsort(coefs)[-8:][::-1]
-            print(f"{allergen:12s}: {', '.join(feature_names[top_idx])}")
+            top_idx = np.argsort(coefs)[-10:][::-1]
+            for rank, feature_idx in enumerate(top_idx, start=1):
+                trigger_rows.append({
+                    "allergen": allergen,
+                    "rank": rank,
+                    "term": feature_names[feature_idx],
+                    "coefficient": round(float(coefs[feature_idx]), 4),
+                })
+
+    trigger_df = pd.DataFrame(trigger_rows)
+    trigger_df.to_csv("reports/baseline_top_words.csv", index=False)
+    print("\nTop 10 trigger terms saved to reports/baseline_top_words.csv")
 
 
 if __name__ == "__main__":

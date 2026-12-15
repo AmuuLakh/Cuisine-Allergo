@@ -11,9 +11,14 @@ data/processed/
 *.parquet
 *.csv
 !data/sample_menus.csv
+!reports/annotation_audit_sample.csv
+!reports/baseline_per_class.csv
+!reports/baseline_top_words.csv
 models/*.joblib
 models/*.pt
 models/*.bin
+AMISHA_WORK_SUMMARY.md
+NLP Final Project — Assignment.pdf
 
 # Secrets & OS files
 .env
