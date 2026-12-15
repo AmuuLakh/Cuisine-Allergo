@@ -2,20 +2,15 @@
 
 ### EU Allergen Detection Using Natural Language Processing
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.x-blue?logo=python\&logoColor=white)" alt="Python"/>
-&#x20; \<img src="[https://img.shields.io/badge/NLP-Multi--Label%20Classification-purple](https://img.shields.io/badge/NLP-Multi--Label%20Classification-purple)" alt="NLP"/>
-&#x20; \<img src="[https://img.shields.io/badge/Models-TF--IDF%20%7C%20Transformers-orange](https://img.shields.io/badge/Models-TF--IDF%20%7C%20Transformers-orange)" alt="Models"/>
-&#x20; \<img src="[https://img.shields.io/badge/Status-In%20Development-yellow](https://img.shields.io/badge/Status-In%20Development-yellow)" alt="Status"/>
-\</p>
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white) ![NLP](https://img.shields.io/badge/NLP-Multi--Label%20Classification-purple) ![Models](https://img.shields.io/badge/Models-TF--IDF%20%7C%20Transformers-orange) ![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
 
-Cuisine-Allergo is an NLP project that predicts the **14 EU-regulated allergen labels** from recipe titles and ingredient lists. It explores different approaches to multi-label text classification, starting with a TF-IDF and Logistic Regression baseline.
+Cuisine-Allergo is an NLP project that predicts **14 EU-regulated allergen labels** from recipe titles and ingredient lists. It explores different approaches to multi-label text classification, starting with a TF-IDF and Logistic Regression baseline.
 
-> ⚠️ **Important data note:** The dataset contains home recipes rather than verified restaurant menus. It also has no separate description field. This limits how well the results may apply to real restaurant menus.
+> ⚠️ **A note about the data:** The dataset contains home recipes, not verified restaurant menus. It also has no separate description field, which limits how well the results may apply to actual restaurant menus.
 
 ---
 
-## 📌 Table of Contents
+## 📌 Contents
 
 - [Project Progress](#-project-progress)
 - [Project Goal](#-project-goal)
@@ -31,23 +26,21 @@ Cuisine-Allergo is an NLP project that predicts the **14 EU-regulated allergen l
 
 ## 🚧 Project Progress
 
-The project is being developed in several stages.
-
-| Component                            | Status      |
-| ------------------------------------ | ----------- |
-| Data collection and pipeline         | ✅ Completed |
-| Exploratory Data Analysis            | ✅ Completed |
-| Data preprocessing                   | ✅ Completed |
-| TF-IDF baseline model                | ✅ Completed |
+| Component | Status |
+|---|---|
+| Data collection and pipeline | ✅ Completed |
+| Exploratory Data Analysis | ✅ Completed |
+| Data preprocessing | ✅ Completed |
+| TF-IDF baseline model | ✅ Completed |
 | Manual label spot-check (20 recipes) | ✅ Completed |
-| Fine-tuned Transformer               | ⬜ Pending   |
-| Ablation study                       | ⬜ Pending   |
-| Zero-shot classification             | ⬜ Pending   |
-| Shared model evaluation              | ⬜ Pending   |
-| Error analysis                       | ⬜ Pending   |
-| Demonstration app                    | ⬜ Pending   |
+| Fine-tuned Transformer | ⏳ Planned |
+| Ablation study | ⏳ Planned |
+| Zero-shot classification | ⏳ Planned |
+| Shared model evaluation | ⏳ Planned |
+| Error analysis | ⏳ Planned |
+| Demonstration app | ⏳ Planned |
 
-**Current stage:** The data pipeline, EDA and first baseline model are complete. Further model development and comparisons are still in progress.
+**Current stage:** The data pipeline, EDA and first baseline are complete. Further model development and comparisons are still in progress.
 
 ---
 
@@ -57,17 +50,17 @@ The aim is to compare NLP methods for identifying potential allergens in food-re
 
 The project focuses on the 14 allergen categories listed in [EU Regulation 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/oj):
 
-| # | Allergen    | #  | Allergen  |
-| - | ----------- | -- | --------- |
-| 1 | Gluten      | 8  | Nuts      |
-| 2 | Crustaceans | 9  | Celery    |
-| 3 | Eggs        | 10 | Mustard   |
-| 4 | Fish        | 11 | Sesame    |
-| 5 | Peanuts     | 12 | Sulphites |
-| 6 | Soybeans    | 13 | Lupin     |
-| 7 | Milk        | 14 | Molluscs  |
+| # | Allergen | # | Allergen |
+|---:|---|---:|---|
+| 1 | Gluten | 8 | Nuts |
+| 2 | Crustaceans | 9 | Celery |
+| 3 | Eggs | 10 | Mustard |
+| 4 | Fish | 11 | Sesame |
+| 5 | Peanuts | 12 | Sulphites |
+| 6 | Soybeans | 13 | Lupin |
+| 7 | Milk | 14 | Molluscs |
 
-Since one recipe can contain several allergens, the task is treated as **multi-label classification** rather than single-label classification.
+Since a recipe can contain multiple allergens, this is treated as a **multi-label classification** task.
 
 ---
 
@@ -77,15 +70,13 @@ The project uses the public Hugging Face dataset:
 
 [omerfsahan/Restaurant_Menu_Ingredient_EU_Allergen_Dataset](https://huggingface.co/datasets/omerfsahan/Restaurant_Menu_Ingredient_EU_Allergen_Dataset)
 
-### Dataset overview
-
-| Property      | Details                            |
-| ------------- | ---------------------------------- |
-| Total records | 55,638                             |
-| Input         | Recipe titles and ingredient lists |
-| Target labels | 14 allergens                       |
-| Label column  | `allergens_primary`                |
-| Manual sample | 20 recipes                         |
+| Property | Details |
+|---|---|
+| Total records | 55,638 |
+| Input | Recipe titles and ingredient lists |
+| Target labels | 14 allergens |
+| Label column | `allergens_primary` |
+| Manual sample | 20 recipes |
 
 Source labels are normalized before training:
 
@@ -94,14 +85,14 @@ Source labels are normalized before training:
 
 ### Data splitting
 
-The dataset is split using iterative multi-label stratification with a fixed random seed (`42`).
+The data is split using iterative multi-label stratification with a fixed random seed (`42`).
 
-| Split      | Percentage |    Records |
-| ---------- | ---------: | ---------: |
-| Training   |        80% |     44,510 |
-| Validation |        10% |      5,564 |
-| Testing    |        10% |      5,564 |
-| **Total**  |   **100%** | **55,638** |
+| Split | Percentage | Records |
+|---|---:|---:|
+| Training | 80% | 44,510 |
+| Validation | 10% | 5,564 |
+| Testing | 10% | 5,564 |
+| **Total** | **100%** | **55,638** |
 
 Raw data and processed splits are stored locally and excluded from Git. They can be recreated using the download script.
 
@@ -109,16 +100,16 @@ Raw data and processed splits are stored locally and excluded from Git. They can
 
 ## 🔎 Data Exploration
 
-The exploratory analysis is available in [notebooks/01_eda.ipynb](./notebooks/01_eda.ipynb).
+The exploratory analysis is available in [`notebooks/01_eda.ipynb`](./notebooks/01_eda.ipynb).
 
 It covers:
 
-- Allergen distribution and label imbalance.
-- Allergen co-occurrence.
-- Text length distributions.
-- Frequent words and n-grams.
-- Language detection.
-- Missing values and duplicate records.
+- Allergen distribution and label imbalance
+- Allergen co-occurrence
+- Text length distributions
+- Frequent words and n-grams
+- Language detection
+- Missing values and duplicate records
 
 ### Key findings
 
@@ -128,15 +119,21 @@ It covers:
 - **Missing data:** 18 records have no source link.
 - **Manual label check:** All 20 reviewed recipes matched the source labels after alias normalization.
 
-The manual check is available in [reports/annotation_audit_sample.csv](./reports/annotation_audit_sample.csv). It is a small sample and does not confirm that all ingredient lists are complete.
+The manual check is available in [`reports/annotation_audit_sample.csv`](./reports/annotation_audit_sample.csv). This is a small sample and does not confirm that all ingredient lists are complete.
 
 ### EDA Figures
 
-\<p align="center">   \<img src="./reports/figures/allergen_distribution.png" alt="Allergen distribution" width="85%"/>   \<br/>   \<em>Distribution of the 14 allergen labels.\</em> \</p>
+**Allergen distribution**
 
-\<p align="center">   \<img src="./reports/figures/allergen_cooccurrence.png" alt="Allergen co-occurrence" width="85%"/>   \<br/>   \<em>Co-occurrence of allergens across recipes.\</em> \</p>
+![Allergen distribution](./reports/figures/allergen_distribution.png)
 
-\<p align="center">   \<img src="./reports/figures/text_length_distribution.png" alt="Text length distributions" width="85%"/>   \<br/>   \<em>Distribution of recipe text lengths.\</em> \</p>
+**Allergen co-occurrence**
+
+![Allergen co-occurrence](./reports/figures/allergen_cooccurrence.png)
+
+**Text length distribution**
+
+![Text length distribution](./reports/figures/text_length_distribution.png)
 
 ---
 
@@ -146,10 +143,10 @@ Text cleaning and preparation are handled in `src/preprocess.py`.
 
 Two text inputs are created:
 
-| Input            | Content                      |
-| ---------------- | ---------------------------- |
-| `full_text`      | Recipe title and ingredients |
-| `menu_only_text` | Recipe title only            |
+| Input | Content |
+|---|---|
+| `full_text` | Recipe title and ingredients |
+| `menu_only_text` | Recipe title only |
 
 The code also supports a description field if one becomes available. The current dataset does not contain a separate description field.
 
@@ -163,36 +160,31 @@ The first model uses **TF-IDF with One-vs-Rest Logistic Regression**.
 
 ### Model configuration
 
-- Unigrams and bigrams.
-- Maximum of 25,000 features.
-- Balanced class weights.
-- Random seed: `42`.
-- Individual decision thresholds tuned on the validation set to balance recall and F1.
-- Top 10 positive terms extracted for each allergen.
+- Unigrams and bigrams
+- Maximum of 25,000 features
+- Balanced class weights
+- Random seed: `42`
+- Individual decision thresholds tuned on the validation set to balance recall and F1
+- Top 10 positive terms extracted for each allergen
 
 ### 📈 Test Results
 
-The model was evaluated on the held-out test set.
-
-| Metric          |   Result |
-| --------------- | -------: |
-| Macro Precision |   0.9166 |
-| Macro Recall    |   0.9354 |
-| Macro F1        |   0.9188 |
-| Micro F1        |   0.9416 |
+| Metric | Result |
+|---|---:|
+| Macro Precision | 0.9166 |
+| Macro Recall | 0.9354 |
+| Macro F1 | 0.9188 |
+| Micro F1 | 0.9416 |
 | Time per recipe | 0.074 ms |
-| Model size      |  3.58 MB |
+| Model size | 3.58 MB |
 
-\<details>
-\<summary>\<b>View detailed evaluation reports\</b>\</summary>
+Detailed reports:
 
 - [Overall metrics](./reports/baseline_metrics.json)
 - [Per-allergen results](./reports/baseline_per_class.csv)
 - [Top 10 terms per allergen](./reports/baseline_top_words.csv)
 
-\</details>
-
-**Note:** Lupin has only 2 positive examples in the test set. Its F1-score of 0.6667 is therefore not a reliable measure of performance.
+> **Note:** Lupin has only 2 positive examples in the test set. Its F1-score of 0.6667 is therefore not a reliable measure of performance.
 
 Prediction time includes text vectorization and model prediction on the machine used for the experiment. Results may vary across hardware.
 
@@ -217,7 +209,7 @@ cd Cuisine-Allergo
 
 ```powershell
 py -m venv .venv
-.\\.venv\\Scripts\\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 ```
 
 ### 3. Install dependencies
@@ -317,10 +309,7 @@ Cuisine-Allergo/
 
 ---
 
-\<p align="center">
-&#x20; \<b>🥗 Cuisine-Allergo\</b>
-&#x20; \<br/>
-&#x20; \<em>Exploring NLP for food allergen detection.\</em>
-&#x20; \<br/>\<br/>
-&#x20; \<sub>Academic project · Work in progress\</sub>
-\</p>
+**🥗 Cuisine-Allergo**  
+*Exploring NLP for food allergen detection.*
+
+<sub>Academic project · Work in progress</sub>
