@@ -14,6 +14,9 @@ data/processed/
 !reports/annotation_audit_sample.csv
 !reports/baseline_per_class.csv
 !reports/baseline_top_words.csv
+!reports/results_table.csv
+!reports/*_per_class.csv
+!reports/llm_zeroshot_predictions.csv
 models/*.joblib
 models/*.pt
 models/*.bin
@@ -23,3 +26,5 @@ NLP Final Project — Assignment.pdf
 # Secrets & OS files
 .env
 .DS_Store
+# Local tool settings
+.claude/
