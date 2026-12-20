@@ -17,9 +17,12 @@ data/processed/
 !reports/results_table.csv
 !reports/*_per_class.csv
 !reports/llm_zeroshot_predictions.csv
+!reports/transformer_comparison.csv
+!reports/transformer_training_history.csv
 models/*.joblib
 models/*.pt
 models/*.bin
+models/transformer_*/
 AMISHA_WORK_SUMMARY.md
 NLP Final Project — Assignment.pdf
 
