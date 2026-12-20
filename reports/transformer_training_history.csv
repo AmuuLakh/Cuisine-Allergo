@@ -1,0 +1,7 @@
+input,epoch,train_loss,val_loss
+full_text,1,0.6239,0.3788
+full_text,2,0.2645,0.1057
+full_text,3,0.1608,0.0920
+menu_only_text,1,0.8906,0.6566
+menu_only_text,2,0.6351,0.6043
+menu_only_text,3,0.5613,0.6056

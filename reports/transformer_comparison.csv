@@ -1,0 +1,3 @@
+input,macro_precision,macro_recall,macro_f1,micro_f1,inference_ms_per_dish,model_size_mb,test_rows,device
+full_text,0.961807,0.981659,0.971303,0.968680,5.151308,256.362119,5564,cuda
+menu_only_text,0.448050,0.745582,0.549311,0.664637,0.527136,256.362119,5564,cuda
