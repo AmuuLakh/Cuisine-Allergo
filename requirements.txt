@@ -10,3 +10,4 @@ pyarrow==18.1.0
 langdetect==1.0.9
 python-dotenv==1.2.4
 requests==2.34.2
+streamlit==1.68.0
