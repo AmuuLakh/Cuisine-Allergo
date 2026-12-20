@@ -1,0 +1,15 @@
+model,allergen,threshold,precision,recall,f1,roc_auc,support,tp,fp,fn,tn
+llm_zeroshot_openai-gpt-oss-120b,gluten,,0.9547,0.8547,0.902,,296,253,12,43,192
+llm_zeroshot_openai-gpt-oss-120b,crustaceans,,1.0,0.8276,0.9057,,29,24,0,5,471
+llm_zeroshot_openai-gpt-oss-120b,eggs,,0.9667,0.9355,0.9508,,155,145,5,10,340
+llm_zeroshot_openai-gpt-oss-120b,fish,,1.0,0.871,0.931,,62,54,0,8,438
+llm_zeroshot_openai-gpt-oss-120b,peanuts,,0.8148,0.8148,0.8148,,27,22,5,5,468
+llm_zeroshot_openai-gpt-oss-120b,soybeans,,0.907,0.963,0.9341,,81,78,8,3,411
+llm_zeroshot_openai-gpt-oss-120b,milk,,0.966,0.9552,0.9606,,268,256,9,12,223
+llm_zeroshot_openai-gpt-oss-120b,nuts,,0.8333,0.9649,0.8943,,57,55,11,2,432
+llm_zeroshot_openai-gpt-oss-120b,celery,,0.7455,0.9318,0.8283,,44,41,14,3,442
+llm_zeroshot_openai-gpt-oss-120b,mustard,,0.8438,1.0,0.9153,,27,27,5,0,468
+llm_zeroshot_openai-gpt-oss-120b,sesame,,0.9318,0.9111,0.9213,,45,41,3,4,452
+llm_zeroshot_openai-gpt-oss-120b,sulphites,,0.7727,0.1954,0.3119,,87,17,5,70,408
+llm_zeroshot_openai-gpt-oss-120b,lupin,,0.0,0.0,0.0,,2,0,0,2,498
+llm_zeroshot_openai-gpt-oss-120b,molluscs,,0.8462,1.0,0.9167,,11,11,2,0,487

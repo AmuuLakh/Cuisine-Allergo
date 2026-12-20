@@ -1,0 +1,15 @@
+model,allergen,threshold,precision,recall,f1,roc_auc,support,tp,fp,fn,tn
+tfidf_logreg_subset500,gluten,0.3,0.9006,0.9797,0.9385,0.9794,296,290,32,6,172
+tfidf_logreg_subset500,crustaceans,0.45,0.8235,0.9655,0.8889,0.9962,29,28,6,1,465
+tfidf_logreg_subset500,eggs,0.35,0.9441,0.9806,0.962,0.9943,155,152,9,3,336
+tfidf_logreg_subset500,fish,0.4,0.8986,1.0,0.9466,0.999,62,62,7,0,431
+tfidf_logreg_subset500,peanuts,0.6,0.8333,0.9259,0.8772,0.9962,27,25,5,2,468
+tfidf_logreg_subset500,soybeans,0.4,0.8387,0.963,0.8966,0.9961,81,78,15,3,404
+tfidf_logreg_subset500,milk,0.3,0.9357,0.9776,0.9562,0.9889,268,262,18,6,214
+tfidf_logreg_subset500,nuts,0.45,0.9492,0.9825,0.9655,0.9993,57,56,3,1,440
+tfidf_logreg_subset500,celery,0.4,0.9773,0.9773,0.9773,0.9997,44,43,1,1,455
+tfidf_logreg_subset500,mustard,0.45,0.9643,1.0,0.9818,0.9994,27,27,1,0,472
+tfidf_logreg_subset500,sesame,0.5,0.9574,1.0,0.9783,0.9979,45,45,2,0,453
+tfidf_logreg_subset500,sulphites,0.4,0.8119,0.9425,0.8723,0.9853,87,82,19,5,394
+tfidf_logreg_subset500,lupin,0.25,1.0,0.5,0.6667,0.994,2,1,0,1,498
+tfidf_logreg_subset500,molluscs,0.6,1.0,1.0,1.0,1.0,11,11,0,0,489

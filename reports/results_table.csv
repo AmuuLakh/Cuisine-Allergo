@@ -1,0 +1,4 @@
+model,n_dishes,macro_precision,macro_recall,macro_f1,micro_precision,micro_recall,micro_f1,macro_roc_auc,exact_match,inference_ms_per_dish,model_size_mb
+tfidf_logreg,5564,0.9186,0.9356,0.92,0.9162,0.9704,0.9425,0.994,0.7602,0.11,3.67
+llm_zeroshot_openai-gpt-oss-120b,500,0.8273,0.8018,0.7991,0.9284,0.8598,0.8928,,0.634,159.686,
+tfidf_logreg_subset500,500,0.9168,0.9425,0.922,0.9078,0.9757,0.9405,0.9947,0.76,0.144,3.67
