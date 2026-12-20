@@ -8,6 +8,7 @@ from skmultilearn.model_selection import iterative_train_test_split
 # Fixed seed so everyone uses the same data splits
 SEED = 42
 DATASET_NAME = "omerfsahan/Restaurant_Menu_Ingredient_EU_Allergen_Dataset"
+DATASET_REVISION = "179fafa1f0f6d022fe4dd86ba1b60fd56c4e7ffa"
 
 # Official 14 EU Food Allergens
 EU_ALLERGENS = [
@@ -92,8 +93,8 @@ def split_dataset(df):
 
 
 def main():
-    print(f"Downloading {DATASET_NAME} from Hugging Face...")
-    ds = load_dataset(DATASET_NAME)
+    print(f"Downloading {DATASET_NAME} at revision {DATASET_REVISION} from Hugging Face...")
+    ds = load_dataset(DATASET_NAME, revision=DATASET_REVISION)
 
     # Combine splits if dataset already comes pre-split, or take 'train'
     if len(ds.keys()) > 1:
