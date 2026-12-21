@@ -216,6 +216,10 @@ You **do not** need to rerun Colab training to evaluate the Transformer, inspect
 ```bash
 pip install gdown
 gdown --folder "[https://drive.google.com/drive/folders/1exXcmF574hzX9qfgR707LAvNSViyx-yo?usp=sharing](https://drive.google.com/drive/folders/1exXcmF574hzX9qfgR707LAvNSViyx-yo?usp=sharing)" -O ./models/transformer_runs
+```
+
+Once downloaded, load either run (`full_text` or `menu_only_text`) with `AutoTokenizer.from_pretrained(<subfolder>)` and `AutoModelForSequenceClassification.from_pretrained(<subfolder>)`.
+
 
 
 ### Reproducing the training in Google Colab
