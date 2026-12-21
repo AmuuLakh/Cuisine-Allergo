@@ -218,7 +218,8 @@ pip install gdown
 gdown --folder "https://drive.google.com/drive/folders/1exXcmF574hzX9qfgR707LAvNSViyx-yo?usp=sharing" -O ./models/transformer_runs
 ```
 
-Once downloaded, load either run (`full_text` or `menu_only_text`) with `AutoTokenizer.from_pretrained(<subfolder>)` and `AutoModelForSequenceClassification.from_pretrained(<subfolder>)`.
+Once downloaded, load either run from its `model/` subfolder (`./models/transformer_runs/transformer_full_text/model` or `./models/transformer_runs/transformer_menu_only_text/model`) using `AutoTokenizer.from_pretrained(<path>)` and `AutoModelForSequenceClassification.from_pretrained(<path>)`.
+
 
 
 
