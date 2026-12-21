@@ -28,6 +28,7 @@ Cuisine-Allergo is an NLP project that predicts **14 EU-regulated allergen label
 - [Data Exploration](#-data-exploration)
 - [Preprocessing](#-preprocessing)
 - [Baseline Model](#-baseline-model)
+- [Transformer and Ablation](#-transformer-and-ablation)
 - [Setup and Usage](#-setup-and-usage)
 - [Repository Structure](#-repository-structure)
 - [Limitations and Next Steps](#-limitations-and-next-steps)
