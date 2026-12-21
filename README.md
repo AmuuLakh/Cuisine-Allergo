@@ -290,7 +290,7 @@ The app's current threshold reader also expects either a list of thresholds or a
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Cuisine-Allergo.git
+git clone https://github.com/AmuuLakh/Cuisine-Allergo.git
 cd Cuisine-Allergo
 ```
 
