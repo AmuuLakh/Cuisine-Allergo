@@ -205,6 +205,19 @@ Prediction time includes text vectorization and model prediction on the machine 
 
 The executed notebook [`notebooks/02_transformer_ablation_colab_executed.ipynb`](./notebooks/02_transformer_ablation_colab_executed.ipynb) contains the Colab workflow, saved training outputs, and the final comparison. It is the notebook to open when reviewing or rerunning the Transformer work.
 
+### Pre-trained model weights (no retraining required)
+
+Because the fine-tuned DistilBERT weights are too large for Git (~256 MB per run), both trained models and their full run artifacts (weights, tokenizer, calibrated thresholds, per-class metrics, test predictions, and training histories) are shared in Google Drive:
+
+**[Download `transformer_runs` from Google Drive](https://drive.google.com/drive/folders/1exXcmF574hzX9qfgR707LAvNSViyx-yo?usp=sharing)**
+
+You **do not** need to rerun Colab training to evaluate the Transformer, inspect its per-class results, or connect it to the Streamlit demo. Download the folder directly from the link above, or pull it in Python with `gdown`:
+
+```bash
+pip install gdown
+gdown --folder "[https://drive.google.com/drive/folders/1exXcmF574hzX9qfgR707LAvNSViyx-yo?usp=sharing](https://drive.google.com/drive/folders/1exXcmF574hzX9qfgR707LAvNSViyx-yo?usp=sharing)" -O ./models/transformer_runs
+
+
 ### Reproducing the training in Google Colab
 
 The full DistilBERT ablation was run in Google Colab using a **T4 GPU**. Transformer training over the dataset is computationally intensive; the notebook checks that CUDA is available and stops if no GPU is attached. In Colab, select **Runtime → Change runtime type → T4 GPU**, reconnect, then run the notebook cells from top to bottom.
