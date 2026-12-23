@@ -1,0 +1,27 @@
+/* Styles for the HTML blocks built in app.py. */
+.block-container { padding-top: 1.2rem; max-width: 1240px; }
+
+/* The answer */
+.verdict { border: 1px solid #d3ddd7; border-radius: 10px; padding: 14px 16px; }
+.verdict .title { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+.verdict .title.none { color: #1f6b4a; margin-bottom: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { background: #b3261e; color: #fff; border-radius: 6px; padding: 3px 10px 3px 4px;
+        font-size: 15px; font-weight: 600; white-space: nowrap; }
+.chip b { display: inline-block; min-width: 20px; margin-right: 6px; text-align: center;
+          background: #fff; color: #b3261e; border-radius: 4px; font-size: 12px; line-height: 20px; }
+
+/* 14 rows, one confidence bar each */
+.confidence { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; }
+.confidence th { text-align: left; font-weight: 600; color: #55645c; padding: 4px 8px; border: 0; }
+.confidence td { padding: 3px 8px; border: 0; border-top: 1px solid #e6ece8; }
+.confidence .name { width: 150px; white-space: nowrap; }
+.confidence .name span { display: inline-block; width: 24px; color: #55645c; font-variant-numeric: tabular-nums; }
+.cell { display: flex; align-items: center; gap: 10px; }
+.track { position: relative; flex: 1; height: 12px; background: #e6ece8; border-radius: 3px; }
+.fill { height: 12px; border-radius: 3px; background: #9db0a5; }
+.fill.flagged { background: #b3261e; }
+.mark { position: absolute; top: -3px; width: 2px; height: 18px; background: #17231d; }
+.value { width: 44px; text-align: right; font-variant-numeric: tabular-nums; color: #55645c; }
+.value.flagged { color: #b3261e; font-weight: 700; }
+.legend { font-size: 13px; color: #55645c; margin-top: 8px; }
