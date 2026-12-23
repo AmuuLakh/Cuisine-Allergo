@@ -7,8 +7,9 @@ Run from the project folder:
 
     streamlit run app/app.py
 
-The Transformer column switches on when HF_MODEL_ID (its Hugging Face Hub
-name) is set in .env.
+The Transformer column needs the run folder written by src/train_transformer.py
+(download link in the README) at models/transformer_full_text, or at the path
+given by TRANSFORMER_DIR in .env.
 """
 
 import os
@@ -33,7 +34,9 @@ except ImportError:
     pass
 
 BASELINE_PATH = os.path.join(PROJECT_ROOT, "models", "tfidf_baseline.joblib")
-HF_MODEL_ID = os.environ.get("HF_MODEL_ID", "").strip()
+TRANSFORMER_DIR = os.environ.get("TRANSFORMER_DIR", "").strip() or os.path.join(
+    PROJECT_ROOT, "models", "transformer_full_text"
+)
 
 # Preset dishes for the demo: (button label, dish name, ingredients).
 PRESETS = [
@@ -81,45 +84,40 @@ def predict_baseline(bundle, text):
 
 
 @st.cache_resource
-def load_transformer(model_id):
-    """Download the fine-tuned Transformer from the Hugging Face Hub (once per session)."""
+def load_transformer(run_dir):
+    """Load the fine-tuned Transformer from its run folder (once per session).
+
+    The folder holds model/ (weights and tokenizer) and thresholds.json, which
+    looks like {"allergens": [...14 names...], "thresholds": [...14 numbers...]}.
+    """
     import json
 
-    from huggingface_hub import hf_hub_download
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-    tokenizer = AutoTokenizer.from_pretrained(model_id)
-    model = AutoModelForSequenceClassification.from_pretrained(model_id)
+    model_dir = os.path.join(run_dir, "model")
+    tokenizer = AutoTokenizer.from_pretrained(model_dir)
+    model = AutoModelForSequenceClassification.from_pretrained(model_dir)
     model.eval()
 
-    # Per-allergen thresholds, if the model repository provides them.
-    try:
-        with open(hf_hub_download(model_id, "thresholds.json"), encoding="utf-8") as file:
-            thresholds = json.load(file)
-    except Exception:
-        thresholds = None
-    return tokenizer, model, thresholds
+    with open(os.path.join(run_dir, "thresholds.json"), encoding="utf-8") as file:
+        saved = json.load(file)
+    return tokenizer, model, dict(zip(saved["allergens"], saved["thresholds"]))
 
 
-def predict_transformer(model_id, text, allergens):
+def predict_transformer(run_dir, text, allergens):
     """Return (probabilities, thresholds) in the same allergen order as the baseline."""
     import torch
 
-    tokenizer, model, saved_thresholds = load_transformer(model_id)
+    tokenizer, model, saved_thresholds = load_transformer(run_dir)
+    # Same settings as training: lower-cased text, cut off at 256 tokens.
     inputs = tokenizer(text, truncation=True, max_length=256, return_tensors="pt")
     with torch.no_grad():
-        probabilities = torch.sigmoid(model(**inputs).logits)[0].numpy()
+        outputs = torch.sigmoid(model(**inputs).logits)[0].numpy()
 
-    thresholds = np.full(len(allergens), 0.5)
-    if isinstance(saved_thresholds, dict):
-        thresholds = np.array([saved_thresholds.get(name, 0.5) for name in allergens])
-    elif isinstance(saved_thresholds, list) and len(saved_thresholds) == len(allergens):
-        thresholds = np.array(saved_thresholds)
-
-    # Put the model's outputs in our allergen order, if it stores label names.
-    labels = [str(model.config.id2label[i]).lower() for i in range(len(probabilities))]
-    if set(labels) == set(allergens):
-        probabilities = np.array([probabilities[labels.index(name)] for name in allergens])
+    # The model names its 14 outputs in config.json; look each allergen up by name.
+    by_name = {str(model.config.id2label[i]).lower(): outputs[i] for i in range(len(outputs))}
+    probabilities = np.array([by_name[name] for name in allergens])
+    thresholds = np.array([saved_thresholds[name] for name in allergens])
     return probabilities, thresholds
 
 
@@ -194,15 +192,14 @@ def main():
 
     with right:
         st.subheader("Model 2: Fine-tuned Transformer")
-        if not HF_MODEL_ID:
-            st.info("Not connected yet. Set `HF_MODEL_ID` in `.env` to the model's "
-                    "Hugging Face Hub name once it has been uploaded.")
+        if not os.path.isdir(os.path.join(TRANSFORMER_DIR, "model")):
+            st.info("Model files not found. Download `transformer_full_text` (link in "
+                    "the README) into `models/`, or set `TRANSFORMER_DIR` in `.env`.")
         else:
             try:
-                probabilities, thresholds = predict_transformer(HF_MODEL_ID, text, allergens)
+                probabilities, thresholds = predict_transformer(TRANSFORMER_DIR, text, allergens)
                 show_predictions(allergens, probabilities, thresholds)
             except Exception as error:
-                st.error(f"Could not load `{HF_MODEL_ID}`: {error}")
-
+                st.error(f"Could not run the Transformer: {error}")
 
 main()
