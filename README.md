@@ -458,17 +458,19 @@ The notebook contains the comparison table, per-allergen results, a confusion ma
 
 Code: [`app/app.py`](./app/app.py)
 
-A Streamlit page where you type a dish name and (optionally) its ingredients, and see both trained models' predictions side by side.
+A Streamlit page with two tabs. The look is set in [`app/style.css`](./app/style.css) and [`.streamlit/config.toml`](./.streamlit/config.toml).
 
-- A red **"Contains: ..."** box lists the allergens each model flags.
-- One **confidence bar per allergen**, highest first.
-- For the baseline, the **three words that pushed each flagged allergen up** ("because of: ..."). These are exact for a linear model: word weight in this dish × learned coefficient.
-- The **decision thresholds** of each model, in an expander.
-- Four **example buttons**: obvious ingredients, hidden allergens, dish name only, no allergens.
+**Tab 1, "Try a dish".** Type a dish name and (optionally) its ingredients, and see what our best model, the fine-tuned Transformer, predicts:
+
+- The **allergens it flags**, with their EU numbers (1 to 14).
+- A **table of all 14 allergens** with the model's confidence as a bar, and a line at the decision threshold.
+- Five **example buttons**: easy, hidden allergens, tricky wording, dish name only, no allergens.
+
+**Tab 2, "Results".** The scores of all three models on the same 500 test dishes, read from `reports/results_table.csv`, and the per-allergen chart.
 
 The app formats what you type exactly like the training data (`name | ingredients: ...`), using the same cleaning function as preprocessing.
 
-**What it needs:** the baseline at `models/tfidf_baseline.joblib` (created by `python -m src.baseline`) and the Transformer run folder at `models/transformer_full_text` (see [the download instructions](#pre-trained-model-weights-no-retraining-required)). To keep the Transformer somewhere else, set `TRANSFORMER_DIR` in `.env`. Without the Transformer folder the app still runs and shows the baseline only. The zero-shot LLM is not part of the demo, because it needs an API key and a rate-limited service.
+**What it needs:** the Transformer run folder at `models/transformer_full_text` (see [the download instructions](#pre-trained-model-weights-no-retraining-required)). To keep it somewhere else, set `TRANSFORMER_DIR` in `.env`. The other two models appear in the Results tab only: the live demo uses the most accurate one.
 
 ```bash
 streamlit run app/app.py
@@ -656,7 +658,8 @@ Known limits to reproducibility: the baseline's scores differ in the third decim
 Cuisine-Allergo/
 │
 ├── app/
-│   └── app.py                   # Streamlit demo
+│   ├── app.py                   # Streamlit demo
+│   └── style.css                # Styles for the demo
 │
 ├── data/
 │   ├── download_data.py         # Download the dataset and create the splits
@@ -697,6 +700,7 @@ Cuisine-Allergo/
 │   ├── test_data_pipeline.py
 │   └── test_transformer_training.py
 │
+├── .streamlit/config.toml       # Theme of the demo
 ├── .env.example                 # Template for .env (no secrets)
 ├── .gitignore
 ├── requirements.txt
@@ -745,7 +749,7 @@ Cuisine-Allergo/
 | Zero-shot LLM on 500-dish sample | ✅ Completed |
 | Shared evaluation of all three models | ✅ Completed |
 | Error analysis | ✅ Completed |
-| Demonstration app | ✅ Completed (baseline and Transformer side by side) |
+| Demonstration app | ✅ Completed (live predictions with the Transformer, results of all three models) |
 | Presentation slides and backup demo video | 🛠️ In preparation |
 
 ---
