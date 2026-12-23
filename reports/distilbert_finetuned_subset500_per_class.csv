@@ -1,0 +1,15 @@
+model,allergen,threshold,precision,recall,f1,roc_auc,support,tp,fp,fn,tn
+distilbert_finetuned_subset500,gluten,0.17598313093185425,0.9243,0.9899,0.956,0.9924,296,293,24,3,180
+distilbert_finetuned_subset500,crustaceans,0.9657490253448486,0.9286,0.8966,0.9123,0.9963,29,26,2,3,469
+distilbert_finetuned_subset500,eggs,0.13501963019371033,0.9565,0.9935,0.9747,0.9997,155,154,7,1,338
+distilbert_finetuned_subset500,fish,0.16426599025726318,0.8378,1.0,0.9118,1.0,62,62,12,0,426
+distilbert_finetuned_subset500,peanuts,0.9299096465110779,1.0,0.963,0.9811,0.9756,27,26,0,1,473
+distilbert_finetuned_subset500,soybeans,0.5684016346931458,0.9524,0.9877,0.9697,0.9996,81,80,4,1,415
+distilbert_finetuned_subset500,milk,0.21872466802597046,0.9603,0.9925,0.9761,0.9974,268,266,11,2,221
+distilbert_finetuned_subset500,nuts,0.9378622174263,0.9828,1.0,0.9913,0.9997,57,57,1,0,442
+distilbert_finetuned_subset500,celery,0.9452071785926819,1.0,1.0,1.0,1.0,44,44,0,0,456
+distilbert_finetuned_subset500,mustard,0.9570167660713196,1.0,1.0,1.0,1.0,27,27,0,0,473
+distilbert_finetuned_subset500,sesame,0.9309056997299194,0.9565,0.9778,0.967,0.9987,45,44,2,1,453
+distilbert_finetuned_subset500,sulphites,0.34804537892341614,0.875,0.9655,0.918,0.9892,87,84,12,3,401
+distilbert_finetuned_subset500,lupin,0.5,1.0,1.0,1.0,1.0,2,2,0,0,498
+distilbert_finetuned_subset500,molluscs,0.8600821495056152,1.0,1.0,1.0,1.0,11,11,0,0,489
