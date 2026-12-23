@@ -211,17 +211,104 @@ def evaluate_baseline(
     )
 
 
+def evaluate_transformer(
+    run_dir="models/transformer_full_text",
+    data_path="data/processed/test_clean.parquet",
+    model_name="distilbert_finetuned",
+    row_ids=None,
+):
+    """Score the fine-tuned Transformer from the predictions saved by its training run.
+
+    src/train_transformer.py saves the model's test-set probabilities, the true
+    labels and the validation-tuned thresholds in its run folder. Scoring those
+    files means no GPU (and no torch) is needed here.
+
+    The speed and size in the returned row are the ones measured during the
+    training run (on a GPU), copied from its metrics.json.
+    """
+    import json
+
+    y_prob = np.load(os.path.join(run_dir, "test_probabilities.npy"))
+    y_true = np.load(os.path.join(run_dir, "test_labels.npy")).astype(int)
+    with open(os.path.join(run_dir, "thresholds.json"), encoding="utf-8") as file:
+        saved = json.load(file)
+    with open(os.path.join(run_dir, "metrics.json"), encoding="utf-8") as file:
+        run_metrics = json.load(file)
+
+    allergens = list(saved["allergens"])
+    thresholds = np.asarray(saved["thresholds"])
+    if allergens != EU_ALLERGENS:
+        raise ValueError("The Transformer's allergen order differs from EU_ALLERGENS.")
+
+    # Safety check: the saved labels must be the test set every other model uses.
+    expected = pd.read_parquet(data_path)[allergens].values
+    if y_true.shape != expected.shape or not (y_true == expected).all():
+        raise ValueError(f"Labels in {run_dir} do not match {data_path}.")
+
+    if row_ids is not None:
+        y_prob, y_true = y_prob[list(row_ids)], y_true[list(row_ids)]
+    y_pred = (y_prob >= thresholds).astype(int)
+
+    return evaluate_model(
+        model_name,
+        y_true,
+        y_pred,
+        y_prob,
+        inference_ms_per_dish=run_metrics.get("inference_ms_per_dish"),
+        model_size_mb=run_metrics.get("model_size_mb"),
+        thresholds=thresholds,
+        allergens=allergens,
+    )
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Score the saved TF-IDF baseline.")
+    parser = argparse.ArgumentParser(
+        description="Score the saved TF-IDF baseline, or the Transformer with --transformer-dir."
+    )
     parser.add_argument("--model-path", default="models/tfidf_baseline.joblib")
     parser.add_argument("--data-path", default="data/processed/test_clean.parquet")
     parser.add_argument("--text-col", default="full_text")
-    parser.add_argument("--model-name", default="tfidf_logreg")
+    parser.add_argument("--model-name", default=None)
+    parser.add_argument(
+        "--transformer-dir",
+        default=None,
+        help="Run folder written by src/train_transformer.py, "
+        "e.g. models/transformer_full_text. Scores the Transformer instead of the baseline.",
+    )
+    parser.add_argument(
+        "--subset",
+        default=None,
+        help="JSON file with row positions (e.g. data/llm_subset_ids.json) "
+        "to score only those dishes.",
+    )
     args = parser.parse_args()
 
-    overall, per_class = evaluate_baseline(
-        args.model_path, args.data_path, args.text_col, args.model_name
-    )
+    row_ids, suffix = None, ""
+    if args.subset:
+        import json
+
+        with open(args.subset, encoding="utf-8") as file:
+            row_ids = json.load(file)
+        # The file is either a plain list or {"row_positions": [...]}.
+        if isinstance(row_ids, dict):
+            row_ids = row_ids["row_positions"]
+        suffix = f"_subset{len(row_ids)}"
+
+    if args.transformer_dir:
+        overall, per_class = evaluate_transformer(
+            args.transformer_dir,
+            args.data_path,
+            (args.model_name or "distilbert_finetuned") + suffix,
+            row_ids,
+        )
+    else:
+        overall, per_class = evaluate_baseline(
+            args.model_path,
+            args.data_path,
+            args.text_col,
+            (args.model_name or "tfidf_logreg") + suffix,
+            row_ids,
+        )
 
     print(f"\n=== {overall['model']} on {overall['n_dishes']} dishes ===")
     for key, value in overall.items():
