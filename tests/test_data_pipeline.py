@@ -1,8 +1,11 @@
 import unittest
+import tempfile
+from pathlib import Path
 
 import pandas as pd
 
 from data.download_data import extract_binary_labels, split_dataset
+from src.preprocess import prepare_split
 
 
 class DataPipelineTests(unittest.TestCase):
@@ -40,6 +43,26 @@ class DataPipelineTests(unittest.TestCase):
         self.assertFalse(row_sets[0] & row_sets[1])
         self.assertFalse(row_sets[0] & row_sets[2])
         self.assertFalse(row_sets[1] & row_sets[2])
+
+    def test_preprocessing_uses_cleaned_ingredients_without_title(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            input_path = Path(temp_dir) / "input.parquet"
+            output_path = Path(temp_dir) / "output.parquet"
+            pd.DataFrame({
+                "recipe_id": [1],
+                "title": ["Dish name must not be a model feature"],
+                "ingredients": ['["2 cups flour", "1 egg"]'],
+                "ingredients_clean": ['["Flour", "Eggs"]'],
+                "allergens_primary": ["['eggs', 'gluten']"],
+            }).to_parquet(input_path, index=False)
+
+            prepare_split(input_path, output_path)
+            result = pd.read_parquet(output_path)
+
+        self.assertEqual(result.loc[0, "ingredients_only_text"], "flour, eggs")
+        self.assertNotIn("dish name", result.loc[0, "ingredients_only_text"])
+        self.assertIn("dish name must not be a model feature", result.loc[0, "full_text"])
+        self.assertIn("ingredients: flour, egg", result.loc[0, "full_text"])
 
 
 if __name__ == "__main__":

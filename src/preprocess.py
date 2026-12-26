@@ -40,6 +40,8 @@ def prepare_split(input_path, output_path):
 
     clean_title = df[title_col].apply(clean_text)
     clean_ing = df[ing_col].apply(clean_text)
+    ingredient_source = "ingredients_clean" if "ingredients_clean" in df.columns else ing_col
+    ingredients_only = df[ingredient_source].apply(clean_text)
 
     if "description" in df.columns:
         clean_desc = df["description"].apply(clean_text)
@@ -53,7 +55,8 @@ def prepare_split(input_path, output_path):
 
     out_df = pd.DataFrame({
         "menu_only_text": menu_only,
-        "full_text": full_text
+        "full_text": full_text,
+        "ingredients_only_text": ingredients_only,
     })
     out_df = pd.concat([out_df, labels], axis=1)
 
