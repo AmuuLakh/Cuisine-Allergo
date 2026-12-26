@@ -1,0 +1,141 @@
+allergen,rank,term,coefficient
+gluten,1,flour,24.1302
+gluten,2,bread,20.7606
+gluten,3,soy sauce,17.5297
+gluten,4,couscous,15.2949
+gluten,5,soy,14.6609
+gluten,6,pasta,13.7691
+gluten,7,noodles,13.3559
+gluten,8,macaroni,10.5198
+gluten,9,breadcrumbs,9.5542
+gluten,10,rolls,9.2309
+crustaceans,1,shrimp,43.5999
+crustaceans,2,crabmeat,19.3189
+crustaceans,3,prawns,16.5962
+crustaceans,4,crab,16.2299
+crustaceans,5,lobster,11.0828
+crustaceans,6,lobsters,9.2714
+crustaceans,7,seafood,8.1592
+crustaceans,8,crawfish,8.1304
+crustaceans,9,crabs,7.8853
+crustaceans,10,shrimps,7.648
+eggs,1,eggs,43.3321
+eggs,2,egg,37.795
+eggs,3,mayonnaise,30.4333
+eggs,4,mayo,9.1448
+eggs,5,egg noodles,6.9777
+eggs,6,miracle whip,5.8475
+eggs,7,miracle,5.7818
+eggs,8,hellmann,5.5962
+eggs,9,dressing,5.5867
+eggs,10,tortellini,5.0043
+fish,1,tuna,26.0643
+fish,2,fish,25.0655
+fish,3,salmon,22.1281
+fish,4,worcestershire,20.6544
+fish,5,worcestershire sauce,16.7781
+fish,6,fish sauce,14.8593
+fish,7,fillets,13.2692
+fish,8,cod,8.8315
+fish,9,halibut,8.7505
+fish,10,sauce,8.4068
+peanuts,1,peanut,32.0967
+peanuts,2,peanuts,31.063
+peanuts,3,peanut oil,16.5549
+peanuts,4,peanut butter,15.2849
+peanuts,5,satay,7.1687
+peanuts,6,roasted peanuts,6.3472
+peanuts,7,roasted,4.9236
+peanuts,8,satay sauce,4.5109
+peanuts,9,groundnut oil,4.5088
+peanuts,10,groundnut,4.5088
+soybeans,1,soy,25.7388
+soybeans,2,tofu,19.8705
+soybeans,3,soy sauce,19.2383
+soybeans,4,tempeh,14.5956
+soybeans,5,sauce,13.9253
+soybeans,6,soymilk,10.4997
+soybeans,7,miso,10.2182
+soybeans,8,teriyaki,9.8726
+soybeans,9,edamame,9.6825
+soybeans,10,tamari,9.5075
+milk,1,butter,29.7548
+milk,2,cheese,29.1376
+milk,3,milk,18.229
+milk,4,cream,17.5673
+milk,5,yogurt,16.2846
+milk,6,margarine,11.9048
+milk,7,parmesan,9.5938
+milk,8,feta,8.8232
+milk,9,buttermilk,8.812
+milk,10,ghee,8.2811
+nuts,1,almonds,29.8068
+nuts,2,walnuts,27.3701
+nuts,3,pecans,24.3169
+nuts,4,cashews,21.9429
+nuts,5,nuts,21.8892
+nuts,6,almond,19.1687
+nuts,7,pistachios,13.9344
+nuts,8,cashew,10.4847
+nuts,9,hazelnuts,9.3319
+nuts,10,pecan,9.2542
+celery,1,celery,52.9646
+celery,2,onion celery,7.5965
+celery,3,carrots celery,5.8648
+celery,4,pepper celery,5.0514
+celery,5,celery onion,4.9443
+celery,6,celeriac,4.8408
+celery,7,celery green,4.6334
+celery,8,carrot celery,4.5047
+celery,9,celery ribs,4.4225
+celery,10,onions celery,4.2904
+mustard,1,mustard,46.3201
+mustard,2,dijon,11.7575
+mustard,3,dijon mustard,8.9648
+mustard,4,dry mustard,8.7904
+mustard,5,mustard seeds,7.045
+mustard,6,ground mustard,4.4712
+mustard,7,kraft,4.0593
+mustard,8,mustard salt,3.9215
+mustard,9,seeds,3.7003
+mustard,10,mustard powder,3.4495
+sesame,1,sesame,33.4576
+sesame,2,tahini,23.3942
+sesame,3,hummus,20.8519
+sesame,4,sesame oil,19.2872
+sesame,5,sesame seeds,11.6938
+sesame,6,seeds,5.8401
+sesame,7,sesame seed,5.6728
+sesame,8,oil,5.5215
+sesame,9,furikake,5.2588
+sesame,10,toasted sesame,4.1613
+sulphites,1,vinegar,30.0327
+sulphites,2,wine,27.1359
+sulphites,3,raisins,25.703
+sulphites,4,sherry,16.4594
+sulphites,5,mirin,13.158
+sulphites,6,white wine,12.0666
+sulphites,7,rice vinegar,9.7845
+sulphites,8,balsamic,8.899
+sulphites,9,red wine,8.5558
+sulphites,10,sake,8.4048
+lupin,1,lupin beans,12.8856
+lupin,2,lupin,12.8856
+lupin,3,beans,4.8959
+lupin,4,fresh cheese,2.8909
+lupin,5,green onion,2.3345
+lupin,6,water milk,2.1645
+lupin,7,sauce pickled,2.0665
+lupin,8,achiote,2.0317
+lupin,9,salt cilantro,1.8916
+lupin,10,beans potatoes,1.7909
+molluscs,1,clams,21.6943
+molluscs,2,scallops,21.1506
+molluscs,3,oyster,18.7369
+molluscs,4,oyster sauce,17.8622
+molluscs,5,mussels,17.3336
+molluscs,6,oysters,17.272
+molluscs,7,squid,15.6703
+molluscs,8,clam,12.3588
+molluscs,9,seafood,10.2049
+molluscs,10,octopus,9.8443

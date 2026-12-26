@@ -1,0 +1,15 @@
+model,allergen,threshold,precision,recall,f1,roc_auc,support,tp,fp,fn,tn
+tfidf_ingredients_only,gluten,0.25,0.9031,0.9802,0.9401,0.9861,3488,3419,367,69,1709
+tfidf_ingredients_only,crustaceans,0.5,0.8845,0.9797,0.9297,0.9983,344,337,44,7,5176
+tfidf_ingredients_only,eggs,0.35,0.9655,0.9757,0.9706,0.9956,1690,1649,59,41,3815
+tfidf_ingredients_only,fish,0.45,0.9477,0.9704,0.9589,0.9961,709,688,38,21,4817
+tfidf_ingredients_only,peanuts,0.4,0.9857,0.9964,0.991,0.9994,276,275,4,1,5284
+tfidf_ingredients_only,soybeans,0.4,0.9275,0.9681,0.9474,0.9959,846,819,64,27,4654
+tfidf_ingredients_only,milk,0.25,0.9437,0.9878,0.9652,0.9946,3107,3069,183,38,2274
+tfidf_ingredients_only,nuts,0.55,0.9876,0.9695,0.9784,0.9968,491,476,6,15,5067
+tfidf_ingredients_only,celery,0.5,0.988,0.984,0.986,0.9994,500,492,6,8,5058
+tfidf_ingredients_only,mustard,0.4,1.0,0.9836,0.9917,0.9995,304,299,0,5,5260
+tfidf_ingredients_only,sesame,0.4,0.9932,0.9799,0.9865,0.998,447,438,3,9,5114
+tfidf_ingredients_only,sulphites,0.35,0.8481,0.9656,0.9031,0.9895,1018,983,176,35,4370
+tfidf_ingredients_only,lupin,0.25,1.0,1.0,1.0,1.0,2,2,0,0,5562
+tfidf_ingredients_only,molluscs,0.5,0.875,0.9459,0.9091,0.995,111,105,15,6,5438

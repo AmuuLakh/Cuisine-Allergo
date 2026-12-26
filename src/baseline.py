@@ -1,14 +1,17 @@
+import argparse
 import json
 import os
 import time
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn import __version__ as sklearn_version
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.multiclass import OneVsRestClassifier
 from sklearn.metrics import precision_recall_fscore_support, f1_score
 from data.download_data import EU_ALLERGENS
+from src.evaluate import evaluate_model, save_results
 
 SEED = 42
 
@@ -33,17 +36,23 @@ def find_best_thresholds(y_true, y_probs):
     return np.array(best_thresholds)
 
 
-def main():
+def main(text_col="full_text"):
     print("Loading cleaned datasets...")
     train_df = pd.read_parquet("data/processed/train_clean.parquet")
     val_df = pd.read_parquet("data/processed/val_clean.parquet")
     test_df = pd.read_parquet("data/processed/test_clean.parquet")
 
-    X_train, y_train = train_df["full_text"], train_df[EU_ALLERGENS].values
-    X_val, y_val = val_df["full_text"], val_df[EU_ALLERGENS].values
-    X_test, y_test = test_df["full_text"], test_df[EU_ALLERGENS].values
+    X_train, y_train = train_df[text_col], train_df[EU_ALLERGENS].values
+    X_val, y_val = val_df[text_col], val_df[EU_ALLERGENS].values
+    X_test, y_test = test_df[text_col], test_df[EU_ALLERGENS].values
 
-    print("Vectorizing text with TF-IDF (1-2 ngrams)...")
+    run_name = "baseline" if text_col == "full_text" else "ingredients_only_baseline"
+    model_filename = (
+        "tfidf_baseline.joblib" if text_col == "full_text"
+        else "tfidf_ingredients_only.joblib"
+    )
+
+    print(f"Vectorizing {text_col} with TF-IDF (1-2 ngrams)...")
     vectorizer = TfidfVectorizer(
         max_features=25000,
         ngram_range=(1, 2),
@@ -53,7 +62,7 @@ def main():
     X_train_tfidf = vectorizer.fit_transform(X_train)
     X_val_tfidf = vectorizer.transform(X_val)
 
-    print("Training One-vs-Rest Logistic Regression baseline...")
+    print(f"Training One-vs-Rest Logistic Regression {run_name}...")
     clf = OneVsRestClassifier(
         LogisticRegression(
             max_iter=1000,
@@ -82,7 +91,7 @@ def main():
     )
     micro_f1 = f1_score(y_test, test_preds, average="micro", zero_division=0)
 
-    print("\n=== TF-IDF + Logistic Regression Test Results ===")
+    print(f"\n=== TF-IDF + Logistic Regression ({text_col}) Test Results ===")
     print(f"Macro-F1:        {macro_f1:.4f}")
     print(f"Micro-F1:        {micro_f1:.4f}")
     print(f"Macro-Precision: {macro_p:.4f}")
@@ -109,19 +118,25 @@ def main():
     # Save results and model artifact
     os.makedirs("reports", exist_ok=True)
     os.makedirs("models", exist_ok=True)
-    per_class_df.to_csv("reports/baseline_per_class.csv", index=False)
+    if text_col == "full_text":
+        per_class_df.to_csv("reports/baseline_per_class.csv", index=False)
 
-    model_path = "models/tfidf_baseline.joblib"
+    model_path = os.path.join("models", model_filename)
     joblib.dump({
         "vectorizer": vectorizer,
         "classifier": clf,
         "thresholds": thresholds,
-        "allergens": EU_ALLERGENS
+        "allergens": EU_ALLERGENS,
+        "text_column": text_col,
+        "label_source": "allergens_primary",
     }, model_path)
     model_size_mb = os.path.getsize(model_path) / (1024 * 1024)
     print(f"\nSaved baseline model to {model_path} ({model_size_mb:.2f} MB)")
 
     metrics = {
+        "text_column": text_col,
+        "label_source": "allergens_primary",
+        "scikit_learn_version": sklearn_version,
         "macro_precision": round(float(macro_p), 4),
         "macro_recall": round(float(macro_r), 4),
         "macro_f1": round(float(macro_f1), 4),
@@ -129,8 +144,20 @@ def main():
         "inference_ms_per_dish": round(float(elapsed_ms), 3),
         "model_size_mb": round(float(model_size_mb), 2),
     }
-    with open("reports/baseline_metrics.json", "w", encoding="utf-8") as file:
+    with open(f"reports/{run_name}_metrics.json", "w", encoding="utf-8") as file:
         json.dump(metrics, file, indent=2)
+
+    if text_col == "ingredients_only_text":
+        overall, shared_per_class = evaluate_model(
+            "tfidf_ingredients_only",
+            y_test,
+            test_preds,
+            test_probs,
+            inference_ms_per_dish=elapsed_ms,
+            model_size_mb=model_size_mb,
+            thresholds=thresholds,
+        )
+        save_results(overall, shared_per_class)
 
     # Save the strongest 10 positive terms for each allergen.
     feature_names = np.array(vectorizer.get_feature_names_out())
@@ -148,9 +175,17 @@ def main():
                 })
 
     trigger_df = pd.DataFrame(trigger_rows)
-    trigger_df.to_csv("reports/baseline_top_words.csv", index=False)
-    print("\nTop 10 trigger terms saved to reports/baseline_top_words.csv")
+    trigger_path = f"reports/{run_name}_top_words.csv"
+    trigger_df.to_csv(trigger_path, index=False)
+    print(f"\nTop 10 trigger terms saved to {trigger_path}")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Train the TF-IDF allergen baseline.")
+    parser.add_argument(
+        "--text-col",
+        choices=("full_text", "ingredients_only_text"),
+        default="full_text",
+        help="Text field to train on (default: full_text).",
+    )
+    main(parser.parse_args().text_col)

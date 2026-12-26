@@ -14,6 +14,7 @@ data/processed/
 !reports/annotation_audit_sample.csv
 !reports/baseline_per_class.csv
 !reports/baseline_top_words.csv
+!reports/ingredients_only_baseline_top_words.csv
 !reports/results_table.csv
 !reports/*_per_class.csv
 !reports/llm_zeroshot_predictions.csv

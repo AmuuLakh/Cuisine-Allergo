@@ -1,0 +1,11 @@
+{
+  "text_column": "ingredients_only_text",
+  "label_source": "allergens_primary",
+  "scikit_learn_version": "1.9.1",
+  "macro_precision": 0.9464,
+  "macro_recall": 0.9776,
+  "macro_f1": 0.9613,
+  "micro_f1": 0.9544,
+  "inference_ms_per_dish": 0.037,
+  "model_size_mb": 3.68
+}
