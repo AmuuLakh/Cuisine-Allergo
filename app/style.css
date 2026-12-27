@@ -25,3 +25,12 @@
 .value { width: 44px; text-align: right; font-variant-numeric: tabular-nums; color: #55645c; }
 .value.flagged { color: #b3261e; font-weight: 700; }
 .legend { font-size: 13px; color: #55645c; margin-top: 8px; }
+
+/* The dish chosen in "What can I cook?" */
+.dish { border: 1px solid #d3ddd7; border-radius: 10px; padding: 14px 16px; }
+.dish .title { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.dish .row { display: flex; gap: 10px; font-size: 14px; margin-top: 6px; line-height: 26px; }
+.dish .row b { flex: 0 0 68px; }
+.tag { display: inline-block; border-radius: 6px; padding: 0 8px; margin: 0 6px 4px 0; }
+.tag.have { background: #dcebe3; }
+.tag.missing { background: #fdf0cf; }

@@ -458,25 +458,50 @@ The notebook contains the comparison table, per-allergen results, a confusion ma
 
 Code: [`app/app.py`](./app/app.py)
 
-A Streamlit page with two tabs. The look is set in [`app/style.css`](./app/style.css) and [`.streamlit/config.toml`](./.streamlit/config.toml).
+A Streamlit page with three tabs. The look is set in [`app/style.css`](./app/style.css) and [`.streamlit/config.toml`](./.streamlit/config.toml).
 
-**Tab 1, "Try a dish".** Type a dish name and (optionally) its ingredients, and see what our best model, the fine-tuned Transformer, predicts:
+**Tab 1, "What can I cook?" (ingredients → dish → allergens).**
 
-- The **allergens it flags**, with their EU numbers (1 to 14).
-- A **table of all 14 allergens** with the model's confidence as a bar, and a line at the decision threshold.
-- Five **example buttons**: easy, hidden allergens, tricky wording, dish name only, no allergens.
+1. Type the ingredients you have.
+2. The app lists the ten best matching dishes from the 55,638 recipes in the dataset, with how many of each dish's ingredients you already have.
+3. Choose a dish. The app shows what is missing, and the fine-tuned Transformer predicts the dish's allergens from its title and ingredients.
 
-**Tab 2, "Results".** The scores of all three models on the same 500 test dishes, read from `reports/results_table.csv`, and the per-allergen chart.
+**Tab 2, "Check a dish" (dish → allergens).** Type any dish name and (optionally) its ingredients, and see the allergens the Transformer predicts. Five example buttons cover easy, hidden, tricky, name-only and allergen-free dishes.
+
+Both tabs show the **allergens flagged**, with their EU numbers (1 to 14), and a **table of all 14 allergens** with the model's confidence as a bar and a line at the decision threshold.
+
+**Tab 3, "Results".** The scores of all three models on the same 500 test dishes, read from `reports/results_table.csv`, and the per-allergen chart.
+
+### How the dish search works
+
+Code: [`src/dish_search.py`](./src/dish_search.py)
+
+The search is a ranking rule, not a trained model. Predicting the dish name with a classifier would not work: the 55,638 recipes have almost as many different titles, so there is nearly nothing to learn per title.
+
+- **Ranking:** dishes are sorted by the share of their ingredients you already have. 4 out of 5 (80%) comes before 4 out of 10 (40%). For equal shares, the dish that uses more of your ingredients comes first.
+- **Relevance:** a dish must use at least half of the ingredients you typed.
+- **Basics:** salt, pepper, water and plain cooking oil are not counted. Other oils, such as sesame or peanut oil, are counted because they can carry allergens.
+- **Matching:** singular and plural are treated the same, and a short word list keeps different products apart ("chicken" does not match "chicken broth", "milk" does not match "coconut milk").
+
+**Limits.** The search has unit tests but no quality score, because the dataset does not say which dish is the "right" answer for a set of ingredients. Some recipes in the dataset have incomplete ingredient lists. Most recipes shown here were also in the Transformer's training data, so its predictions in this tab look better than on new dishes; its real performance is the test score in the Results tab.
+
+It can also be used from the command line:
+
+```bash
+python -m src.dish_search "egg, chicken, rice"
+```
+
+### Running the demo
 
 The app formats what you type exactly like the training data (`name | ingredients: ...`), using the same cleaning function as preprocessing.
 
-**What it needs:** the Transformer run folder at `models/transformer_full_text` (see [the download instructions](#pre-trained-model-weights-no-retraining-required)). To keep it somewhere else, set `TRANSFORMER_DIR` in `.env`. The other two models appear in the Results tab only: the live demo uses the most accurate one.
+**What it needs:** the dataset (`python data/download_data.py`, for the first tab) and the Transformer run folder at `models/transformer_full_text` (see [the download instructions](#pre-trained-model-weights-no-retraining-required)). To keep it somewhere else, set `TRANSFORMER_DIR` in `.env`. The other two models appear in the Results tab only: the live demo uses the most accurate one.
 
 ```bash
 streamlit run app/app.py
 ```
 
-The first prediction takes a few seconds while the Transformer loads.
+The first prediction can take a minute or more while the Transformer loads. After that, each dish takes a second or two. Open the app and try one dish before presenting.
 
 ---
 
@@ -694,10 +719,12 @@ Cuisine-Allergo/
 │   ├── baseline.py              # Model 1: TF-IDF + Logistic Regression
 │   ├── train_transformer.py     # Model 2: DistilBERT fine-tuning and ablation
 │   ├── llm_zeroshot.py          # Model 3: zero-shot LLM on 500 dishes
-│   └── evaluate.py              # Shared scoring for every model
+│   ├── evaluate.py              # Shared scoring for every model
+│   └── dish_search.py           # Find dishes from ingredients (demo, tab 1)
 │
 ├── tests/
 │   ├── test_data_pipeline.py
+│   ├── test_dish_search.py
 │   └── test_transformer_training.py
 │
 ├── .streamlit/config.toml       # Theme of the demo
@@ -749,7 +776,7 @@ Cuisine-Allergo/
 | Zero-shot LLM on 500-dish sample | ✅ Completed |
 | Shared evaluation of all three models | ✅ Completed |
 | Error analysis | ✅ Completed |
-| Demonstration app | ✅ Completed (live predictions with the Transformer, results of all three models) |
+| Demonstration app | ✅ Completed (dish search, live predictions with the Transformer, results of all three models) |
 | Presentation slides and backup demo video | 🛠️ In preparation |
 
 ---
