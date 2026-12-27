@@ -21,7 +21,7 @@ Cuisine-Allergo is an NLP project that predicts the **14 EU-regulated allergens*
 | Member | Role |
 |---|---|
 | Amisha (Member 1) | Data pipeline, EDA, preprocessing, TF-IDF baseline |
-| Abdullah (Member 2) | Fine-tuned Transformer and ablation study |
+| Abdullah (Member 2) | Fine-tuned Transformer (DistilBERT) and ablation study |
 | Shreya (Member 3) | Shared evaluation, error analysis, zero-shot LLM benchmark, demo |
 
 ---
@@ -35,7 +35,7 @@ Cuisine-Allergo is an NLP project that predicts the **14 EU-regulated allergens*
 - [Data Exploration](#-data-exploration)
 - [Preprocessing](#-preprocessing)
 - [Model 1: TF-IDF Baseline](#-model-1-tf-idf-baseline)
-- [Model 2: Fine-tuned Transformer and Ablation](#-model-2-fine-tuned-transformer-and-ablation)
+- [Model 2: Fine-tuned Transformer (DistilBERT) and Ablation](#-model-2-fine-tuned-transformer-distilbert-and-ablation)
 - [Model 3: Zero-shot LLM](#-model-3-zero-shot-llm)
 - [Evaluation](#-evaluation)
 - [Error Analysis](#-error-analysis)
@@ -254,7 +254,7 @@ Prediction time includes text vectorization and model prediction on the machine 
 
 ---
 
-## 🧠 Model 2: Fine-tuned Transformer and Ablation
+## 🧠 Model 2: Fine-tuned Transformer (DistilBERT) and Ablation
 
 Code: [`src/train_transformer.py`](./src/train_transformer.py)
 
