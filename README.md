@@ -20,7 +20,7 @@ Cuisine-Allergo is an NLP project that predicts the **14 EU-regulated allergens*
 
 | Member | Role |
 |---|---|
-| Amisha | Data pipeline, EDA, preprocessing, TF-IDF baseline |
+| Amisha | TF-IDF baseline and Recipe Retrieval |
 | Abdullah | Fine-tuned Transformer (DistilBERT) and ablation study |
 | Shreya | Shared evaluation, error analysis, zero-shot LLM benchmark, demo |
 
