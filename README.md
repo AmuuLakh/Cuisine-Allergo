@@ -102,7 +102,7 @@ All rows are produced by the same script, [`src/evaluate.py`](./src/evaluate.py)
 | Model | Macro precision | Macro recall | Macro F1 | Micro F1 | ROC-AUC | All 14 correct | Time per dish | Size |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | TF-IDF + Logistic Regression | 0.9186 | 0.9356 | 0.9200 | 0.9425 | 0.9940 | 76.0% | 0.11 ms (laptop CPU) | 3.67 MB |
-| TF-IDF, cleaned ingredients only ([different input](#ingredients-only-baseline)) | 0.9457 | 0.9779 | 0.9613 | 0.9544 | 0.9963 | 80.3% | 0.04 ms (CPU) | 3.68 MB |
+| TF-IDF, cleaned ingredients only ([different input](#ingredients-only-baseline)) | 0.9464 | 0.9776 | 0.9613 | 0.9544 | 0.9960 | 80.3% | 0.04 ms (CPU) | 3.68 MB |
 | **Fine-tuned DistilBERT** | **0.9618** | **0.9817** | **0.9713** | **0.9687** | **0.9972** | **86.7%** | 5.15 ms (Colab T4 GPU) | 256.36 MB |
 
 ### Same 500 dishes for all three models
@@ -263,7 +263,7 @@ The same TF-IDF and Logistic Regression setup, trained on `ingredients_only_text
 | Input (full test set) | Macro precision | Macro recall | Macro F1 | Micro F1 |
 |---|---:|---:|---:|---:|
 | Title + ingredients | 0.9186 | 0.9356 | 0.9200 | 0.9425 |
-| Cleaned ingredients only | 0.9457 | 0.9779 | 0.9613 | 0.9544 |
+| Cleaned ingredients only | 0.9464 | 0.9776 | 0.9613 | 0.9544 |
 
 This run changes two things at once (no title, and a cleaner ingredient column), so it does not show which one produced the gain. The Transformer was not trained on this input.
 
