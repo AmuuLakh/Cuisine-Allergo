@@ -12,7 +12,7 @@ Cuisine-Allergo is an NLP project that predicts the **14 EU-regulated allergens*
 
 > ⚠️ **Research demo only.** Predictions can be wrong. Nothing in this project may be used to decide whether a dish is safe for a person with an allergy.
 
-📄 📄 [**Project report**](./Cuisine-Allergo_Final_Report.docx) · 📊 [**Presentation slides**](./Cuisine-Allergo_Final_Presentation.pptx) · 🎥 [**Demo video**](./Demo-Video.mp4)
+📄 [**Project report**](./Cuisine-Allergo_Final_Report.docx) · 📊 [**Presentation slides**](./Cuisine-Allergo_Final_Presentation.pdf) · 🎥 [**Demo video**](./Demo-Video.mp4)
 
 ---
 
@@ -711,7 +711,6 @@ Known limits to reproducibility: the baseline's scores differ in the third decim
 ```text
 Cuisine-Allergo/
 │
-├── Demo-Video.mp4               # Backup demo video
 ├── app/
 │   ├── app.py                   # Streamlit demo
 │   └── style.css                # Styles for the demo
@@ -733,8 +732,6 @@ Cuisine-Allergo/
 │   └── 03_eval_and_error_analysis.ipynb
 │
 ├── reports/
-│   ├── Cuisine-Allergo_Final_Report.docx
-│   ├── Cuisine-Allergo_Final_Presentation.pdf
 │   ├── results_table.csv                    # All models, one row each
 │   ├── *_per_class.csv                      # Per-allergen results per model
 │   ├── llm_zeroshot_predictions.csv         # Saved LLM answers
@@ -747,7 +744,7 @@ Cuisine-Allergo/
 │   └── figures/
 │
 ├── src/
-│   ├── preprocess.py            # Text cleaning, full_text and menu_only_text
+│   ├── preprocess.py            # Text cleaning and the three text inputs
 │   ├── baseline.py              # Model 1: TF-IDF + Logistic Regression
 │   ├── train_transformer.py     # Model 2: DistilBERT fine-tuning and ablation
 │   ├── llm_zeroshot.py          # Model 3: zero-shot LLM on 500 dishes
@@ -762,6 +759,10 @@ Cuisine-Allergo/
 ├── .streamlit/config.toml       # Theme of the demo
 ├── .env.example                 # Template for .env (no secrets)
 ├── .gitignore
+├── Cuisine-Allergo_Final_Presentation.pdf   # Slides (PDF)
+├── Cuisine-Allergo_Final_Presentation.pptx  # Slides (PowerPoint)
+├── Cuisine-Allergo_Final_Report.docx        # Project report
+├── Demo-Video.mp4                           # Backup demo video
 ├── requirements.txt
 └── README.md
 ```
