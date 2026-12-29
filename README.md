@@ -12,8 +12,6 @@ Cuisine-Allergo is an NLP project that predicts the **14 EU-regulated allergens*
 
 > ⚠️ **Research demo only.** Predictions can be wrong. Nothing in this project may be used to decide whether a dish is safe for a person with an allergy.
 
-> ⚠️ **A note about the data:** The dataset is RecipeNLG-derived recipe data adapted for restaurant-style use, not verified restaurant menus. It has no separate description field, so the ablation compares **title only** with **title plus ingredients**. This limits how well results may apply to actual restaurant menus.
-
 📄 [**Project report**](./reports/Cuisine-Allergo_Final_Report.docx) · 📊 [**Presentation slides**](./reports/Cuisine-Allergo_Final_Presentation.pdf) · 🎥 [**Demo video**](./Demo-Video.mp4)
 
 ---
