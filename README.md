@@ -14,15 +14,17 @@ Cuisine-Allergo is an NLP project that predicts the **14 EU-regulated allergens*
 
 > ⚠️ **A note about the data:** The dataset is RecipeNLG-derived recipe data adapted for restaurant-style use, not verified restaurant menus. It has no separate description field, so the ablation compares **title only** with **title plus ingredients**. This limits how well results may apply to actual restaurant menus.
 
+📄 [**Project report**](./reports/Cuisine-Allergo_Final_Report.docx) · 📊 [**Presentation slides**](./reports/Cuisine-Allergo_Final_Presentation.pdf) · 🎥 [**Demo video**](./Demo-Video.mp4)
+
 ---
 
 ## 👥 Team
 
 | Member | Role |
 |---|---|
-| Amisha (Member 1) | Data pipeline, EDA, preprocessing, TF-IDF baseline |
-| Abdullah (Member 2) | Fine-tuned Transformer (DistilBERT) and ablation study |
-| Shreya (Member 3) | Shared evaluation, error analysis, zero-shot LLM benchmark, demo |
+| Amisha | Data pipeline, EDA, preprocessing, TF-IDF baseline |
+| Abdullah | Fine-tuned Transformer (DistilBERT) and ablation study |
+| Shreya | Shared evaluation, error analysis, zero-shot LLM benchmark, demo |
 
 ---
 
@@ -39,6 +41,7 @@ Cuisine-Allergo is an NLP project that predicts the **14 EU-regulated allergens*
 - [Model 3: Zero-shot LLM](#-model-3-zero-shot-llm)
 - [Evaluation](#-evaluation)
 - [Error Analysis](#-error-analysis)
+- [Final Model Choice](#️-final-model-choice)
 - [Demo App](#-demo-app)
 - [Requirements](#-requirements)
 - [Setup and Usage](#-setup-and-usage)
@@ -101,6 +104,7 @@ All rows are produced by the same script, [`src/evaluate.py`](./src/evaluate.py)
 | Model | Macro precision | Macro recall | Macro F1 | Micro F1 | ROC-AUC | All 14 correct | Time per dish | Size |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | TF-IDF + Logistic Regression | 0.9186 | 0.9356 | 0.9200 | 0.9425 | 0.9940 | 76.0% | 0.11 ms (laptop CPU) | 3.67 MB |
+| TF-IDF, cleaned ingredients only ([different input](#ingredients-only-baseline)) | 0.9457 | 0.9779 | 0.9613 | 0.9544 | 0.9963 | 80.3% | 0.04 ms (CPU) | 3.68 MB |
 | **Fine-tuned DistilBERT** | **0.9618** | **0.9817** | **0.9713** | **0.9687** | **0.9972** | **86.7%** | 5.15 ms (Colab T4 GPU) | 256.36 MB |
 
 ### Same 500 dishes for all three models
@@ -115,8 +119,9 @@ The zero-shot LLM runs through a rate-limited API, so it was scored on a stratif
 
 ### What the numbers say
 
-- **The fine-tuned Transformer is the best model** on every metric. Its macro recall of 0.98 means it misses about 1 in 50 allergen occurrences on average over the allergens; the baseline, at 0.94, misses about 1 in 16.
+- **The fine-tuned Transformer is the best model** on the shared `full_text` input. Its macro recall of 0.98 means it misses about 1 in 50 allergen occurrences on average over the allergens; the baseline, at 0.94, misses about 1 in 16.
 - **The simple baseline is a strong second.** It is about 70 times smaller than the Transformer and runs in a fraction of a millisecond on a laptop.
+- **Input quality matters for the simple model.** Trained on the cleaned ingredient list alone, TF-IDF reaches a macro F1 of 0.961, within 0.010 of the Transformer on title and ingredients.
 - **The zero-shot LLM comes last**, and is roughly a thousand times slower per dish than the baseline. Most of its gap comes from one allergen: it finds only 17 of 87 sulphite dishes, because the dataset labels wine, vinegar and dried fruit as sulphites and the LLM mostly does not.
 - **Ingredients matter far more than the model.** With the dish title only, the Transformer's macro F1 drops from 0.971 to 0.549 (see the [ablation](#ablation-title-only-vs-title--ingredients)).
 
@@ -201,16 +206,17 @@ The manual check is available in [`reports/annotation_audit_sample.csv`](./repor
 
 Text cleaning and preparation are handled in [`src/preprocess.py`](./src/preprocess.py). It lower-cases and cleans the text and writes one Parquet file per split to `data/processed/`.
 
-Two text inputs are created:
+Three text inputs are created:
 
 | Input | Content | Example |
 |---|---|---|
 | `full_text` | Recipe title and ingredients | `herbed rice \| ingredients: medium onion, chopped, margarine, ...` |
 | `menu_only_text` | Recipe title only | `herbed rice` |
+| `ingredients_only_text` | The dataset's cleaned ingredient names, without the title | `onion, margarine, ...` |
 
 Each file also has 14 label columns (one per allergen, 0 or 1). The code supports a description field if one becomes available; the current dataset does not contain one.
 
-All three models use `full_text` for the main comparison. `menu_only_text` is used for the Transformer ablation.
+All three models use `full_text` for the main comparison. `menu_only_text` is used for the Transformer ablation, and `ingredients_only_text` for an extra baseline run.
 
 ---
 
@@ -251,6 +257,23 @@ Detailed reports:
 > **Note:** Lupin has only 2 positive examples in the test set. Its F1-score of 0.6667 is therefore not a reliable measure of performance.
 
 Prediction time includes text vectorization and model prediction on the machine used for the experiment. Results may vary across hardware.
+
+### Ingredients-only baseline
+
+The same TF-IDF and Logistic Regression setup, trained on `ingredients_only_text`:
+
+| Input (full test set) | Macro precision | Macro recall | Macro F1 | Micro F1 |
+|---|---:|---:|---:|---:|
+| Title + ingredients | 0.9186 | 0.9356 | 0.9200 | 0.9425 |
+| Cleaned ingredients only | 0.9457 | 0.9779 | 0.9613 | 0.9544 |
+
+This run changes two things at once (no title, and a cleaner ingredient column), so it does not show which one produced the gain. The Transformer was not trained on this input.
+
+```bash
+python -m src.baseline --text-col ingredients_only_text
+```
+
+Results: [metrics](./reports/ingredients_only_baseline_metrics.json), [per allergen](./reports/tfidf_ingredients_only_per_class.csv), [top terms](./reports/ingredients_only_baseline_top_words.csv). This run used scikit-learn 1.9.1 rather than the pinned 1.5.2.
 
 ---
 
@@ -388,6 +411,14 @@ Code: [`src/llm_zeroshot.py`](./src/llm_zeroshot.py)
 The LLM is close to the trained models on eggs, milk, soybeans and fish, with no training. It collapses on **sulphites** (recall 0.20) and finds neither lupin dish. Per-allergen results: [`reports/llm_zeroshot_openai-gpt-oss-120b_per_class.csv`](./reports/llm_zeroshot_openai-gpt-oss-120b_per_class.csv).
 
 The LLM answers yes or no and gives no confidence score, so it has no ROC-AUC. A hosted model can also change over time, so a rerun may not reproduce these numbers exactly.
+
+---
+
+## ⚖️ Final Model Choice
+
+The demo uses the **fine-tuned DistilBERT**, which has the best scores on the shared input and misses 235 allergens on the test set, against 394 for TF-IDF. The price is a model about 70 times larger, a GPU for training and less direct interpretability.
+
+**TF-IDF on cleaned ingredients** is a strong lightweight alternative when a clean ingredient list is available: it is small, fast, trains without a GPU, and its word weights can be inspected.
 
 ---
 
@@ -682,6 +713,7 @@ Known limits to reproducibility: the baseline's scores differ in the third decim
 ```text
 Cuisine-Allergo/
 │
+├── Demo-Video.mp4               # Backup demo video
 ├── app/
 │   ├── app.py                   # Streamlit demo
 │   └── style.css                # Styles for the demo
@@ -703,6 +735,8 @@ Cuisine-Allergo/
 │   └── 03_eval_and_error_analysis.ipynb
 │
 ├── reports/
+│   ├── Cuisine-Allergo_Final_Report.docx
+│   ├── Cuisine-Allergo_Final_Presentation.pdf
 │   ├── results_table.csv                    # All models, one row each
 │   ├── *_per_class.csv                      # Per-allergen results per model
 │   ├── llm_zeroshot_predictions.csv         # Saved LLM answers
@@ -777,7 +811,8 @@ Cuisine-Allergo/
 | Shared evaluation of all three models | ✅ Completed |
 | Error analysis | ✅ Completed |
 | Demonstration app | ✅ Completed (dish search, live predictions with the Transformer, results of all three models) |
-| Presentation slides and backup demo video | 🛠️ In preparation |
+| Project report and presentation slides | ✅ Completed |
+| Backup demo video | ✅ Completed |
 
 ---
 
